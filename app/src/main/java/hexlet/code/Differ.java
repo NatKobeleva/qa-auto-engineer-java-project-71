@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.Objects;
 
 public class Differ {
 
@@ -38,7 +39,7 @@ public class Differ {
         diff.add(new DiffNode(key, DiffNode.Status.ADDED, null, data2.get(key)));
       } else if (!existsInSecond) {
         diff.add(new DiffNode(key, DiffNode.Status.REMOVED, data1.get(key), null));
-      } else if (data1.get(key).equals(data2.get(key))) {
+      } else if (Objects.equals(data1.get(key), data2.get(key))) {
         diff.add(new DiffNode(key, DiffNode.Status.UNCHANGED, data1.get(key), data2.get(key)));
       } else {
         diff.add(new DiffNode(key, DiffNode.Status.CHANGED, data1.get(key), data2.get(key)));
