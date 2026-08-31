@@ -1,8 +1,7 @@
 package hexlet.code;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import java.nio.file.Files;
-import java.nio.file.Paths;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
@@ -10,39 +9,42 @@ import java.util.TreeSet;
 public class Differ {
 
   public static String generate(String filePath1, String filePath2) throws Exception {
-    Map<String, Object> data1 = getData(filePath1);
-    Map<String, Object> data2 = getData(filePath2);
+    return generate(filePath1, filePath2, "stylish");
+  }
 
+  public static String generate(String filePath1, String filePath2, String format)
+      throws Exception {
+    Map<String, Object> data1 = Parser.parse(filePath1);
+    Map<String, Object> data2 = Parser.parse(filePath2);
+
+    List<DiffNode> diff = buildDiff(data1, data2);
+
+    return Formatter.format(diff, format);
+  }
+
+  private static List<DiffNode> buildDiff(Map<String, Object> data1, Map<String, Object> data2) {
     Set<String> keys = new TreeSet<>();
+
     keys.addAll(data1.keySet());
     keys.addAll(data2.keySet());
 
-    StringBuilder result = new StringBuilder();
-    result.append("{\n");
+    List<DiffNode> diff = new ArrayList<>();
 
     for (String key : keys) {
-      if (!data1.containsKey(key)) {
-        result.append("  + ").append(key).append(": ").append(data2.get(key)).append("\n");
-      } else if (!data2.containsKey(key)) {
-        result.append("  - ").append(key).append(": ").append(data1.get(key)).append("\n");
+      boolean existsInFirst = data1.containsKey(key);
+      boolean existsInSecond = data2.containsKey(key);
+
+      if (!existsInFirst) {
+        diff.add(new DiffNode(key, DiffNode.Status.ADDED, null, data2.get(key)));
+      } else if (!existsInSecond) {
+        diff.add(new DiffNode(key, DiffNode.Status.REMOVED, data1.get(key), null));
       } else if (data1.get(key).equals(data2.get(key))) {
-        result.append("    ").append(key).append(": ").append(data1.get(key)).append("\n");
+        diff.add(new DiffNode(key, DiffNode.Status.UNCHANGED, data1.get(key), data2.get(key)));
       } else {
-        result.append("  - ").append(key).append(": ").append(data1.get(key)).append("\n");
-        result.append("  + ").append(key).append(": ").append(data2.get(key)).append("\n");
+        diff.add(new DiffNode(key, DiffNode.Status.CHANGED, data1.get(key), data2.get(key)));
       }
     }
 
-    result.append("}");
-
-    return result.toString();
-  }
-
-  private static Map<String, Object> getData(String filePath) throws Exception {
-    String content = Files.readString(Paths.get(filePath));
-
-    ObjectMapper mapper = new ObjectMapper();
-
-    return mapper.readValue(content, Map.class);
+    return diff;
   }
 }

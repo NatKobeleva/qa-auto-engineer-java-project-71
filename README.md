@@ -6,3 +6,10 @@
 
 #### Step 7 Result
 ![Step 7](app/screenshots/Step_7.png)
+
+#### Step 9 Result
+![Step 9](app/screenshots/Step_9_add yml.png)
+
+#### Step 10 Result
+![Step 10](app/screenshots/Step_10_add stylish.png)
+
