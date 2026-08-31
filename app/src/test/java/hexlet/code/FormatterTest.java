@@ -32,6 +32,17 @@ class FormatterTest {
   }
 
   @Test
+  void testJsonFormat() {
+    List<DiffNode> diff = List.of(new DiffNode("key", DiffNode.Status.ADDED, null, "value"));
+
+    String result = Formatter.format(diff, "json");
+
+    assertEquals(
+        "[{\"key\":\"key\",\"status\":\"ADDED\",\"oldValue\":null,\"newValue\":\"value\"}]",
+        result);
+  }
+
+  @Test
   void testUnknownFormat() {
     List<DiffNode> diff = List.of(new DiffNode("key", DiffNode.Status.ADDED, null, "value"));
 

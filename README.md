@@ -13,3 +13,6 @@
 #### Step 10 Result
 ![Step 10](app/screenshots/Step_10_add stylish.png)
 
+#### Step 12 Result
+![Step 12](app/screenshots/Step_12.png)
+
