@@ -8,38 +8,33 @@ import org.junit.jupiter.api.Test;
 
 class FormatterTest {
 
-    @Test
-    void testPlainFormat() {
-        List<DiffNode> diff =
-                List.of(new DiffNode("key", DiffNode.Status.ADDED, null, "value"));
+  @Test
+  void testPlainFormat() {
+    List<DiffNode> diff = List.of(new DiffNode("key", DiffNode.Status.ADDED, null, "value"));
 
-        String result = Formatter.format(diff, "plain");
+    String result = Formatter.format(diff, "plain");
 
-        assertEquals("Property 'key' was added with value: 'value'", result);
-    }
+    assertEquals("Property 'key' was added with value: 'value'", result);
+  }
 
-    @Test
-    void testStylishFormat() {
-        List<DiffNode> diff =
-                List.of(new DiffNode("key", DiffNode.Status.ADDED, null, "value"));
+  @Test
+  void testStylishFormat() {
+    List<DiffNode> diff = List.of(new DiffNode("key", DiffNode.Status.ADDED, null, "value"));
 
-        String result = Formatter.format(diff, "stylish");
+    String result = Formatter.format(diff, "stylish");
 
-        assertEquals(
-                """
+    assertEquals(
+        """
                 {
                   + key: value
                 }""",
-                result);
-    }
+        result);
+  }
 
-    @Test
-    void testUnknownFormat() {
-        List<DiffNode> diff =
-                List.of(new DiffNode("key", DiffNode.Status.ADDED, null, "value"));
+  @Test
+  void testUnknownFormat() {
+    List<DiffNode> diff = List.of(new DiffNode("key", DiffNode.Status.ADDED, null, "value"));
 
-        assertThrows(
-                IllegalArgumentException.class,
-                () -> Formatter.format(diff, "unknown"));
-    }
+    assertThrows(IllegalArgumentException.class, () -> Formatter.format(diff, "unknown"));
+  }
 }
