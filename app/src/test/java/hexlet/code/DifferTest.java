@@ -64,6 +64,16 @@ public class DifferTest {
   }
 
   @Test
+  void testFormatSelection() throws Exception {
+    String result =
+        Differ.generate("src/test/resources/file1.json", "src/test/resources/file2.json", "plain");
+
+    assertTrue(result.contains("Property 'timeout' was updated. From 50 to 20"));
+    assertTrue(result.contains("Property 'proxy' was removed"));
+    assertTrue(result.contains("Property 'verbose' was added with value: true"));
+  }
+
+  @Test
   void testNestedValues() throws Exception {
     String result =
         Differ.generate("src/test/resources/nested1.json", "src/test/resources/nested2.json");

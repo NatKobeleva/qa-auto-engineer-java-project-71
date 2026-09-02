@@ -1,5 +1,7 @@
 package hexlet.code;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -15,12 +17,27 @@ public class Differ {
 
   public static String generate(String filePath1, String filePath2, String format)
       throws Exception {
-    Map<String, Object> data1 = Parser.parse(filePath1);
-    Map<String, Object> data2 = Parser.parse(filePath2);
+
+    String content1 = Files.readString(Path.of(filePath1));
+    String content2 = Files.readString(Path.of(filePath2));
+
+    String format1 = getFormat(filePath1);
+    String format2 = getFormat(filePath2);
+
+    Map<String, Object> data1 = Parser.parse(content1, format1);
+    Map<String, Object> data2 = Parser.parse(content2, format2);
 
     List<DiffNode> diff = buildDiff(data1, data2);
 
     return Formatter.format(diff, format);
+  }
+
+  private static String getFormat(String filePath) {
+    if (filePath.endsWith(".yml") || filePath.endsWith(".yaml")) {
+      return "yaml";
+    }
+
+    return "json";
   }
 
   private static List<DiffNode> buildDiff(Map<String, Object> data1, Map<String, Object> data2) {
